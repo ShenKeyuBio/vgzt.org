@@ -1,0 +1,26 @@
+# Source: Speaker email of 6 October 2026 and organizer-confirmed schedule.
+id: season-08-2026-12-04
+season: season-08
+status: published
+date: '2026-12-04'
+time: '10:00'
+timezone: America/New_York
+# No duration supplied; use the usual one-hour session.
+durationMinutes: 60
+sessionType: keynote
+timeSlot: eastern
+speakers:
+  - person: fengzhu-xiong
+    role: keynote
+    talkTitle: 'A tissue stiffness gradient patterns the progenitor movements of the body axis'
+    affiliationOverride: 'University of Cambridge'
+poster: ../../assets/posters/season-08/2026-12-04-session-poster.jpg
+posterAlt: 'VGZT Season 8 keynote: Fengzhu Xiong, University of Cambridge, 4 December 2026 at 10:00 AM ET / 7:00 AM PT'
+recordingUrl: null
+recordingLabel: null
+description: null
+featured: false
+access:
+  url: 'https://ucla.zoom.us/j/98329340653?pwd=QiBe55nprSOyULlvirAL0Lx6KoNOEH.1'
+  meetingId: '983 2934 0653'
+  passcode: 'vgzt8'
