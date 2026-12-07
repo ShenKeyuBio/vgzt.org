@@ -144,6 +144,38 @@ function validGraph(): ContentGraph {
 }
 
 describe('content graph validation', () => {
+  it('requires three distinct speakers for a three-speaker session', () => {
+    const graph = validGraph();
+    graph.people.push({
+      ...graph.people[1]!,
+      id: 'person-third',
+      __source: 'src/content/people/person-third.yml',
+    });
+    graph.sessionTypes.push({
+      id: 'three-speaker-session',
+      label: 'Three-speaker session',
+      speakerCount: 3,
+      totalDurationMinutes: 60,
+      presentationMinutesPerSpeaker: null,
+      qaMinutesPerSpeaker: null,
+      description: 'Three research talks.',
+    });
+    graph.events[0]!.sessionType = 'three-speaker-session';
+    graph.events[0]!.speakers.push({
+      person: 'person-third',
+      role: 'speaker',
+      talkTitle: null,
+      affiliationOverride: null,
+    });
+    expect(validateContentGraph(graph)).toEqual([]);
+    graph.events[0]!.speakers.pop();
+    expect(validateContentGraph(graph)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ code: 'speaker_count' }),
+      ]),
+    );
+  });
+
   it('accepts a coherent graph', () => {
     expect(validateContentGraph(validGraph())).toEqual([]);
   });

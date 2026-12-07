@@ -31,15 +31,18 @@ const fallbackFormUrl = safeHttpsUrl(call.fallbackFormUrl);
 const pairedResearchSession = sessions.sessionTypes.find(
   ({ id }) => id === 'paired-research-session',
 );
-const pairedResearchTiming = pairedResearchSession
-  ? {
-      slot:
-        pairedResearchSession.presentationMinutesPerSpeaker +
-        pairedResearchSession.qaMinutesPerSpeaker,
-      presentation: pairedResearchSession.presentationMinutesPerSpeaker,
-      qa: pairedResearchSession.qaMinutesPerSpeaker,
-    }
-  : null;
+const pairedResearchTiming =
+  pairedResearchSession &&
+  pairedResearchSession.presentationMinutesPerSpeaker !== null &&
+  pairedResearchSession.qaMinutesPerSpeaker !== null
+    ? {
+        slot:
+          pairedResearchSession.presentationMinutesPerSpeaker +
+          pairedResearchSession.qaMinutesPerSpeaker,
+        presentation: pairedResearchSession.presentationMinutesPerSpeaker,
+        qa: pairedResearchSession.qaMinutesPerSpeaker,
+      }
+    : null;
 const pairedResearchSlotLabel = pairedResearchTiming
   ? `${pairedResearchTiming.slot}-minute`
   : null;

@@ -28,8 +28,8 @@ export interface SessionTypeSettings {
   label: string;
   speakerCount: number;
   totalDurationMinutes: number;
-  presentationMinutesPerSpeaker: number;
-  qaMinutesPerSpeaker: number;
+  presentationMinutesPerSpeaker: number | null;
+  qaMinutesPerSpeaker: number | null;
   description: string;
 }
 

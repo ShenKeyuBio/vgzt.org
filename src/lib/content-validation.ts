@@ -125,8 +125,8 @@ export interface SessionTypeRecord {
   label: string;
   speakerCount: number;
   totalDurationMinutes: number;
-  presentationMinutesPerSpeaker: number;
-  qaMinutesPerSpeaker: number;
+  presentationMinutesPerSpeaker: number | null;
+  qaMinutesPerSpeaker: number | null;
   description: string;
 }
 
@@ -677,24 +677,35 @@ function validateSessionDefinitions(
     }
     sessionTypes.set(sessionType.id, sessionType);
 
-    const numbers = [
-      sessionType.speakerCount,
-      sessionType.totalDurationMinutes,
-      sessionType.presentationMinutesPerSpeaker,
-      sessionType.qaMinutesPerSpeaker,
-    ];
-    if (numbers.some((value) => !Number.isInteger(value) || value <= 0)) {
+    const {
+      speakerCount,
+      totalDurationMinutes,
+      presentationMinutesPerSpeaker,
+      qaMinutesPerSpeaker,
+    } = sessionType;
+    const splitMissing =
+      presentationMinutesPerSpeaker === null && qaMinutesPerSpeaker === null;
+    const positiveInteger = (value: unknown): value is number =>
+      typeof value === 'number' && Number.isInteger(value) && value > 0;
+    if (
+      !positiveInteger(speakerCount) ||
+      !positiveInteger(totalDurationMinutes) ||
+      (!splitMissing &&
+        (!positiveInteger(presentationMinutesPerSpeaker) ||
+          !positiveInteger(qaMinutesPerSpeaker)))
+    ) {
       add(
         issues,
         'invalid_duration',
         path,
-        'Session counts and durations must be positive integers.',
+        'Session counts and durations must be positive integers; an unspecified per-speaker split must omit both values.',
       );
     } else if (
-      (sessionType.presentationMinutesPerSpeaker +
-        sessionType.qaMinutesPerSpeaker) *
-        sessionType.speakerCount !==
-      sessionType.totalDurationMinutes
+      !splitMissing &&
+      positiveInteger(presentationMinutesPerSpeaker) &&
+      positiveInteger(qaMinutesPerSpeaker) &&
+      (presentationMinutesPerSpeaker + qaMinutesPerSpeaker) * speakerCount !==
+        totalDurationMinutes
     ) {
       add(
         issues,

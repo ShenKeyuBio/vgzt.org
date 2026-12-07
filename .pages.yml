@@ -621,6 +621,8 @@ content:
                   label: Featured Seminar
                 - name: paired-research-session
                   label: Paired Research Session
+                - name: three-speaker-session
+                  label: Three-speaker session
           - name: timeSlot
             label: Timing / daypart mode
             type: select
@@ -641,11 +643,11 @@ content:
             required: true
             default: []
             list:
-              max: 2
+              max: 3
               collapsible:
                 collapsed: true
                 summary: '{role}: {person}'
-            description: 'A published keynote needs one speaker; a published two-speaker session needs two.'
+            description: 'A published session must have the number of speakers required by its session type.'
             fields:
               - name: person
                 label: Person

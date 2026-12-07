@@ -39,6 +39,14 @@ sessionTypes:
     qaMinutesPerSpeaker: 5
     description: Two related research talks, each followed by questions.
 
+  - id: three-speaker-session
+    label: Three-speaker session
+    speakerCount: 3
+    totalDurationMinutes: 60
+    presentationMinutesPerSpeaker: null
+    qaMinutesPerSpeaker: null
+    description: Three research talks.
+
 timeSlots:
   - id: eastern
     label: Eastern session

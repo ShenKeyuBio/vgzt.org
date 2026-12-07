@@ -1,0 +1,34 @@
+# Source: Speaker emails and organizer-confirmed 10:00 ET start.
+id: season-08-2026-12-11
+season: season-08
+status: published
+date: '2026-12-11'
+time: '10:00'
+timezone: America/New_York
+# No duration supplied; use the usual one-hour session.
+durationMinutes: 60
+sessionType: three-speaker-session
+timeSlot: eastern
+speakers:
+  - person: anne-sutherland
+    role: speaker
+    talkTitle: 'Ptk7 regulates mechanical tension during mouse axial elongation'
+    affiliationOverride: 'University of Virginia'
+  - person: catherine-triandafillou
+    role: speaker
+    talkTitle: 'Mapping gene expression in gastruloids to illuminate error correction in development'
+    affiliationOverride: 'University of Pennsylvania'
+  - person: shayma-abukar
+    role: speaker
+    talkTitle: 'Deciphering cardiac lineages at a single cell resolution'
+    affiliationOverride: 'UCL Great Ormond Street Institute of Child Health'
+poster: ../../assets/posters/season-08/2026-12-11-session-poster.png
+posterAlt: 'VGZT Season 8 session: Ann Sutherland, Catherine Triandafillou and Shayma Abukar, 11 December 2026 at 10:00 AM ET / 7:00 AM PT'
+recordingUrl: null
+recordingLabel: null
+description: null
+featured: false
+access:
+  url: 'https://ucla.zoom.us/j/98329340653?pwd=QiBe55nprSOyULlvirAL0Lx6KoNOEH.1'
+  meetingId: '983 2934 0653'
+  passcode: 'vgzt8'

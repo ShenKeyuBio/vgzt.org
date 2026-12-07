@@ -315,7 +315,7 @@ const events = defineCollection({
         durationMinutes: z.number().int().min(15).max(180).default(60),
         sessionType: id,
         timeSlot: z.enum(['eastern', 'western', 'alternative', 'custom']),
-        speakers: z.array(eventSpeaker).max(2).default([]),
+        speakers: z.array(eventSpeaker).max(3).default([]),
         poster: image()
           .refine(
             (value) =>
