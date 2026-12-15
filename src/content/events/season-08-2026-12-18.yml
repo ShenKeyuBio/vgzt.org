@@ -1,0 +1,30 @@
+# Source: Speaker emails and organizer-confirmed 10:00 ET start.
+id: season-08-2026-12-18
+season: season-08
+status: published
+date: '2026-12-18'
+time: '10:00'
+timezone: America/New_York
+# No duration supplied; use the usual one-hour session.
+durationMinutes: 60
+sessionType: paired-research-session
+timeSlot: eastern
+speakers:
+  - person: zheng-guo
+    role: speaker
+    talkTitle: 'Intestinal stem cells count self-renewal divisions to switch multipotency'
+    affiliationOverride: 'Huazhong University of Science and Technology'
+  - person: priscila-ramos-ibeas
+    role: speaker
+    talkTitle: 'Ruminant Embryos as Models to Decode Symmetry Breaking and Gastrulation'
+    affiliationOverride: 'INIA-CSIC, Spain'
+poster: ../../assets/posters/season-08/2026-12-18-session-poster.png
+posterAlt: 'VGZT Season 8 session: Zheng Guo and Priscila Ramos Ibeas, 18 December 2026 at 10:00 AM ET / 7:00 AM PT'
+recordingUrl: null
+recordingLabel: null
+description: null
+featured: false
+access:
+  url: 'https://ucla.zoom.us/j/98329340653?pwd=QiBe55nprSOyULlvirAL0Lx6KoNOEH.1'
+  meetingId: '983 2934 0653'
+  passcode: 'vgzt8'
